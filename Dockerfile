@@ -19,14 +19,16 @@ RUN npm run codegen
 RUN npm run build
 RUN npm prune --omit=dev
 
-FROM node:24-bookworm-slim AS runtime
+# Distroless runtime: no shell or package manager. The image entrypoint is
+# node, so CMD lists only the script. The pod spec forces uid/gid 1000.
+FROM gcr.io/distroless/nodejs24-debian12:nonroot AS runtime
 ENV NODE_ENV=production
 ENV PORT=8080
 WORKDIR /app
-COPY --from=build --chown=node:node /app/package.json /app/package-lock.json ./
-COPY --from=build --chown=node:node /app/node_modules ./node_modules
-COPY --from=build --chown=node:node /app/dist ./dist
-COPY --from=build --chown=node:node /app/data ./data
-USER node
+COPY --from=build --chown=1000:1000 /app/package.json /app/package-lock.json ./
+COPY --from=build --chown=1000:1000 /app/node_modules ./node_modules
+COPY --from=build --chown=1000:1000 /app/dist ./dist
+COPY --from=build --chown=1000:1000 /app/data ./data
+USER 1000:1000
 EXPOSE 8080
-CMD ["node", "dist/entrypoints/oauth-http.js"]
+CMD ["dist/entrypoints/oauth-http.js"]
