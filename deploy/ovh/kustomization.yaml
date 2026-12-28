@@ -13,4 +13,4 @@ resources:
 images:
   - name: mcp-wave
     newName: ghcr.io/rhanka/mcp-wave
-    digest: sha256:5c6cd4142f4e894a3b71125c124bd97fbfb71a2d894e11fea16d68c2d1df3c22
+    digest: sha256:d69011360c13f9f7b9fb9321a60402c12d64bb187b522c0f6cf2363b6fca7a2d
