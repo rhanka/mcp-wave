@@ -21,6 +21,8 @@ on:
       - "Dockerfile"
       - ".dockerignore"
       - "deploy/ovh/**"
+      # Pin-only file: documentation/pin merges must not trigger a redeploy.
+      - "!deploy/ovh/kustomization.yaml"
       - ".github/workflows/deploy.yml"
   workflow_dispatch: {}
 
